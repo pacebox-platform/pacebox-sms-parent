@@ -17,6 +17,10 @@
         <module>pacebox-sms-qiniu</module>
     </modules>
 
+    <name>pacebox-sms-parent</name>
+    <description>pacebox-sms-extend</description>
+    <url>https://gitee.com/pacebox/pacebox-sms-parent.git</url>
+
     <properties>
         <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>utf-8</project.reporting.outputEncoding>
