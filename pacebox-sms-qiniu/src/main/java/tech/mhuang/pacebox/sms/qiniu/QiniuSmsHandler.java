@@ -34,9 +34,7 @@ public class QiniuSmsHandler implements BaseSmsHandler {
     public SmsSendResult send(SmsSendRequest smsSendRequest) {
         Map<String,String> param = new HashMap<>();
         if(CollectionUtil.isNotEmpty(smsSendRequest.getTemplateParam())){
-            smsSendRequest.getTemplateParam().forEach((key,value)->{
-                param.put(key,(String)value);
-            });
+            smsSendRequest.getTemplateParam().forEach((key,value)-> param.put(key,(String)value));
         }
         return Attempt.invoke(()-> {
             try {

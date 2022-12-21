@@ -25,7 +25,7 @@ public class AliyunSmsConsts {
          */
         SEND_BATCH("SendBatchSms");
 
-        String value;
+        final String value;
 
         Action(String value) {
             this.value = value;

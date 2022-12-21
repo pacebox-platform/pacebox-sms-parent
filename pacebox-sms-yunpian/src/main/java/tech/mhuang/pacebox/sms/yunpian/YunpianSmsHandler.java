@@ -10,7 +10,6 @@ import tech.mhuang.pacebox.sms.SmsFieldProperties;
 import tech.mhuang.pacebox.sms.domain.SmsSendRequest;
 import tech.mhuang.pacebox.sms.domain.SmsSendResult;
 
-import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.Charset;
 import java.util.HashMap;
@@ -65,14 +64,8 @@ public class YunpianSmsHandler implements BaseSmsHandler {
         }
         // 参考 https://www.yunpian.com/official/document/sms/zh_cn/introduction_demos_encode_sample 格式化
         StringJoiner joiner = new StringJoiner("&");
-        templateParams.forEach((key, value) -> {
-            try {
-                joiner.add(String.format("#%s#=%s", key,
-                        URLEncoder.encode(String.valueOf(value), Charset.defaultCharset().name())));
-            } catch (UnsupportedEncodingException e) {
-                throw new RuntimeException(e);
-            }
-        });
+        templateParams.forEach((key, value) -> joiner.add(String.format("#%s#=%s", key,
+                URLEncoder.encode(String.valueOf(value), Charset.defaultCharset()))));
         return joiner.toString();
     }
 }

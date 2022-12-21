@@ -18,6 +18,7 @@ import tech.mhuang.pacebox.sms.domain.SmsSendResult;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 /**
@@ -46,7 +47,7 @@ public class JdSmsHandler implements BaseSmsHandler {
         request.setRegionId(properties.getRegion());
         request.setTemplateId(smsSendRequest.getTemplateCode());
         request.setSignId(smsSendRequest.getSign());
-        request.setPhoneList(Arrays.asList(StringUtil.split(smsSendRequest.getMobile(), ",")));
+        request.setPhoneList(Arrays.asList(Objects.requireNonNull(StringUtil.split(smsSendRequest.getMobile(), ","))));
         BasicDict params = smsSendRequest.getTemplateParam();
         List<String> paramList = new ArrayList<>();
         if (CollectionUtil.isNotEmpty(params)) {

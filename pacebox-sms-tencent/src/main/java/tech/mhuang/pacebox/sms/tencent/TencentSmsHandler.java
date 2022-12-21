@@ -59,7 +59,7 @@ public class TencentSmsHandler implements BaseSmsHandler {
         for (String key : keys) {
             templateParam.add(smsSendRequest.getTemplateParam().get(key, String.class));
         }
-        request.setTemplateParamSet(templateParam.toArray(new String[templateParam.size()]));
+        request.setTemplateParamSet(templateParam.toArray(new String[0]));
         try {
             SendSmsResponse res = client.SendSms(request);
             smsResult.setSuccess(true);
