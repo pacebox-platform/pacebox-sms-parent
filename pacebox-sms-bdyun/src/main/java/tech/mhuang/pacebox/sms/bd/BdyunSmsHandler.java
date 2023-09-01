@@ -20,12 +20,10 @@ import java.util.Map;
  */
 public class BdyunSmsHandler implements BaseSmsHandler {
 
-    private SmsFieldProperties properties;
     private SmsClient smsClient;
 
     @Override
     public void setFieldProperties(SmsFieldProperties properties) {
-        this.properties = properties;
         SmsClientConfiguration config = new SmsClientConfiguration();
         config.setCredentials(new DefaultBceCredentials(properties.getAccessKey(), properties.getAccessSecret()));
         config.setEndpoint(properties.getRegion());

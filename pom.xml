@@ -7,7 +7,7 @@
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-sms-parent</artifactId>
     <packaging>pom</packaging>
-    <version>1.0.4-jdk17</version>
+    <version>1.0.5-jdk17</version>
     <modules>
         <module>pacebox-sms-aliyun</module>
         <module>pacebox-sms-jd</module>
@@ -25,13 +25,13 @@
         <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>utf-8</project.reporting.outputEncoding>
         <java.version>17</java.version>
-        <sms.base.version>1.0.10-jdk17</sms.base.version>
+        <sms.base.version>1.0.11-jdk17</sms.base.version>
         <sms.aliyun.version>4.6.3</sms.aliyun.version>
-        <sms.bd.version>0.10.257</sms.bd.version>
+        <sms.bd.version>0.10.276</sms.bd.version>
         <sms.jd.version>1.3.3</sms.jd.version>
-        <sms.tencent.version>3.1.751</sms.tencent.version>
+        <sms.tencent.version>3.1.827</sms.tencent.version>
         <sms.yunpian.version>1.2.7</sms.yunpian.version>
-        <sms.qiniu.version>7.13.0</sms.qiniu.version>
+        <sms.qiniu.version>7.14.0</sms.qiniu.version>
     </properties>
 
     <dependencies>
@@ -109,7 +109,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
+                <version>3.11.0</version>
                 <configuration>
                     <source>${java.version}</source>
                     <target>${java.version}</target>
@@ -118,7 +118,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.1.1</version>
+                <version>3.5.0</version>
                 <executions>
                     <execution>
                         <phase>package</phase>
@@ -149,7 +149,7 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-source-plugin</artifactId>
-                        <version>3.1.0</version>
+                        <version>3.3.0</version>
                         <executions>
                             <execution>
                                 <id>oss</id>
@@ -164,7 +164,7 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-gpg-plugin</artifactId>
-                        <version>3.0.1</version>
+                        <version>3.1.0</version>
                         <executions>
                             <execution>
                                 <id>oss</id>

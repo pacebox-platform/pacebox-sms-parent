@@ -28,12 +28,10 @@ import tech.mhuang.pacebox.sms.domain.SmsSendResult;
 public class AliyunSmsHandler implements BaseSmsHandler {
 
     private IAcsClient acsClient;
-    private SmsFieldProperties properties;
 
 
     @Override
     public void setFieldProperties(SmsFieldProperties properties) {
-        this.properties = properties;
         DefaultProfile profile = DefaultProfile.getProfile(properties.getRegion(), properties.getAccessKey(), properties.getAccessSecret());
         if (properties.isUseProxy()) {
             HttpClientConfig httpClientConfig = profile.getHttpClientConfig();
