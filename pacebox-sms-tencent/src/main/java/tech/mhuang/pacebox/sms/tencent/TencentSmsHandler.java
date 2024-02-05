@@ -26,13 +26,10 @@ import java.util.Set;
  */
 public class TencentSmsHandler implements BaseSmsHandler {
 
-    private SmsFieldProperties properties;
-
     private SmsClient client;
 
     @Override
     public void setFieldProperties(SmsFieldProperties properties) {
-        this.properties = properties;
         Credential credential = new Credential(properties.getAccessKey(), properties.getAccessSecret());
         ClientProfile clientProfile = new ClientProfile();
         HttpProfile httpProfile = clientProfile.getHttpProfile();

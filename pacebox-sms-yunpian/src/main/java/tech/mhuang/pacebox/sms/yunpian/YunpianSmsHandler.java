@@ -23,12 +23,10 @@ import java.util.StringJoiner;
  * @since 1.0.0
  */
 public class YunpianSmsHandler implements BaseSmsHandler {
-    private SmsFieldProperties properties;
     private YunpianClient client;
 
     @Override
     public void setFieldProperties(SmsFieldProperties properties) {
-        this.properties = properties;
         client = new YunpianClient(properties.getAccessKey());
         client.init();
     }

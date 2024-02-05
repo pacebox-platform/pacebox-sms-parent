@@ -1,7 +1,5 @@
 package tech.mhuang.pacebox.sms.aliyun;
 
-import com.alibaba.fastjson2.JSON;
-import com.alibaba.fastjson2.JSONObject;
 import com.aliyuncs.CommonRequest;
 import com.aliyuncs.CommonResponse;
 import com.aliyuncs.DefaultAcsClient;
@@ -11,8 +9,11 @@ import com.aliyuncs.http.HttpClientConfig;
 import com.aliyuncs.http.MethodType;
 import com.aliyuncs.profile.DefaultProfile;
 import lombok.extern.slf4j.Slf4j;
+import tech.mhuang.pacebox.core.dict.BasicDict;
 import tech.mhuang.pacebox.core.exception.ExceptionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
+import tech.mhuang.pacebox.json.BaseJsonService;
+import tech.mhuang.pacebox.json.jackson.JacksonJsonService;
 import tech.mhuang.pacebox.sms.BaseSmsHandler;
 import tech.mhuang.pacebox.sms.SmsFieldProperties;
 import tech.mhuang.pacebox.sms.domain.SmsSendRequest;
@@ -29,7 +30,7 @@ public class AliyunSmsHandler implements BaseSmsHandler {
 
     private IAcsClient acsClient;
 
-
+    private final BaseJsonService jsonConverter = new JacksonJsonService();
     @Override
     public void setFieldProperties(SmsFieldProperties properties) {
         DefaultProfile profile = DefaultProfile.getProfile(properties.getRegion(), properties.getAccessKey(), properties.getAccessSecret());
@@ -49,14 +50,14 @@ public class AliyunSmsHandler implements BaseSmsHandler {
             request.putQueryParameter("PhoneNumbers", smsSendRequest.getMobile());
             request.putQueryParameter("SignName", smsSendRequest.getSign());
             request.putQueryParameter("TemplateCode", smsSendRequest.getTemplateCode());
-            request.putQueryParameter("TemplateParam", JSON.toJSONString(smsSendRequest.getTemplateParam()));
+            request.putQueryParameter("TemplateParam", jsonConverter.toString(smsSendRequest.getTemplateParam()));
             CommonResponse commonResponse = acsClient.getCommonResponse(request);
-            JSONObject rstJson = JSON.parseObject(commonResponse.getData());
-            String message = rstJson.getString("Message");
-            if (StringUtil.equals(rstJson.getString("Code"), "OK")) {
+            BasicDict rstJson = jsonConverter.toDict(commonResponse.getData());
+            String message = rstJson.get("Message",String.class);
+            if (StringUtil.equals(rstJson.get("Code",String.class), "OK")) {
                 smsResult.setSuccess(true);
-                smsResult.setBizId(rstJson.getString("BizId"));
-                smsResult.setRequestId(rstJson.getString("RequestId"));
+                smsResult.setBizId(rstJson.get("BizId",String.class));
+                smsResult.setRequestId(rstJson.get("RequestId",String.class));
             } else {
                 smsResult.setMessage(message);
             }

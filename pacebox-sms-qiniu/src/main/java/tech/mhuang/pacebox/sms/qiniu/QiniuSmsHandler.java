@@ -22,10 +22,9 @@ import java.util.Map;
 public class QiniuSmsHandler implements BaseSmsHandler {
 
     private SmsManager smsManager;
-    private SmsFieldProperties properties;
+
     @Override
     public void setFieldProperties(SmsFieldProperties properties) {
-        this.properties = properties;
         Auth auth = Auth.create(properties.getAccessKey(),properties.getAccessSecret());
         smsManager = new SmsManager(auth);
     }
