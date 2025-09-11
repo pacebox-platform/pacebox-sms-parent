@@ -42,17 +42,17 @@ public class YunpianSmsHandler implements BaseSmsHandler {
                     return client.sms().single_send(param);
         },response ->{
             SmsSendResult.SmsSendResultBuilder builder = SmsSendResult.builder();
-            builder.success(response.isSucc())
-                    .extendParam(smsSendRequest.getExtendParam())
-                    .message(response.getMsg());
+            builder.withSuccess(response.isSucc())
+                    .withExtendParam(smsSendRequest.getExtendParam())
+                    .withMessage(response.getMsg());
             if (response.isSucc()) {
-                return builder.bizId(String.valueOf(response.getData().getSid()))
+                return builder.withBizId(String.valueOf(response.getData().getSid()))
                         .build();
             }
-            return builder.throwable(response.getThrowable()).build();
+            return builder.withThrowable(response.getThrowable()).build();
         },error -> {
             SmsSendResult.SmsSendResultBuilder builder = SmsSendResult.builder();
-            return builder.throwable(error).extendParam(smsSendRequest.getExtendParam()).build();
+            return builder.withThrowable(error).withExtendParam(smsSendRequest.getExtendParam()).build();
         });
     }
 

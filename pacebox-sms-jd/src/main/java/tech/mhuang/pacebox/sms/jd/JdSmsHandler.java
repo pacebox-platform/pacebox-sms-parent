@@ -51,12 +51,12 @@ public class JdSmsHandler implements BaseSmsHandler {
         BasicDict params = smsSendRequest.getTemplateParam();
         List<String> paramList = new ArrayList<>();
         if (CollectionUtil.isNotEmpty(params)) {
-            paramList = params.values().stream().map(value -> String.valueOf(params)).collect(Collectors.toList());
+            paramList = params.values().stream().map(String::valueOf).collect(Collectors.toList());
         }
         request.setParams(paramList);
         BatchSendResult result = smsClient.batchSend(request).getResult();
         SmsSendResult.SmsSendResultBuilder builder = SmsSendResult.builder();
-        builder.extendParam(smsSendRequest.getExtendParam()).success(result.getStatus()).message(result.getMessage()).bizId(result.getData().getSequenceNumber());
+        builder.withExtendParam(smsSendRequest.getExtendParam()).withSuccess(result.getStatus()).withMessage(result.getMessage()).withBizId(result.getData().getSequenceNumber());
         return builder.build();
     }
 }

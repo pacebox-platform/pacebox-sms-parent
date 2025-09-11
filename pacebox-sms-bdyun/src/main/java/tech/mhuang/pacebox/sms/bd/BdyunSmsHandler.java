@@ -37,7 +37,7 @@ public class BdyunSmsHandler implements BaseSmsHandler {
 
     @Override
     public SmsSendResult send(SmsSendRequest smsSendRequest) {
-        SmsSendResult smsResult = SmsSendResult.builder().extendParam(smsSendRequest.getExtendParam()).build();
+        SmsSendResult smsResult = SmsSendResult.builder().withExtendParam(smsSendRequest.getExtendParam()).build();
         SendMessageV3Request request = new SendMessageV3Request();
         request.setTemplate(smsSendRequest.getTemplateCode());
         request.setMobile(smsSendRequest.getMobile());

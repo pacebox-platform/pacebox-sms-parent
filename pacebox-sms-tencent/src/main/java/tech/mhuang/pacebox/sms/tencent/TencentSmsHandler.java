@@ -44,7 +44,7 @@ public class TencentSmsHandler implements BaseSmsHandler {
 
     @Override
     public SmsSendResult send(SmsSendRequest smsSendRequest) {
-        SmsSendResult smsResult = SmsSendResult.builder().extendParam(smsSendRequest.getExtendParam()).build();
+        SmsSendResult smsResult = SmsSendResult.builder().withExtendParam(smsSendRequest.getExtendParam()).build();
         SendSmsRequest request = new SendSmsRequest();
         request.setSmsSdkAppid(smsSendRequest.getAppId());
         request.setTemplateID(smsSendRequest.getTemplateCode());

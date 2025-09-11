@@ -46,13 +46,13 @@ public class QiniuSmsHandler implements BaseSmsHandler {
         }, response->{
             SmsSendResult.SmsSendResultBuilder builder = SmsSendResult.builder();
             try {
-                return builder.extendParam(smsSendRequest.getExtendParam()).success(response.isOK()).message(response.bodyString()).requestId(response.reqId).build();
+                return builder.withExtendParam(smsSendRequest.getExtendParam()).withSuccess(response.isOK()).withMessage(response.bodyString()).withRequestId(response.reqId).build();
             } catch (QiniuException e) {
                 throw new RuntimeException(e);
             }
         },error -> {
             SmsSendResult.SmsSendResultBuilder builder = SmsSendResult.builder();
-            return builder.extendParam(smsSendRequest.getExtendParam()).throwable(error).build();
+            return builder.withExtendParam(smsSendRequest.getExtendParam()).withThrowable(error).build();
         });
     }
 }

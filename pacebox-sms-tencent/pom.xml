@@ -5,10 +5,13 @@
     <parent>
         <artifactId>pacebox-sms-parent</artifactId>
         <groupId>tech.mhuang.pacebox</groupId>
-        <version>1.0.5-jdk21</version>
+        <version>1.0.6-jdk24</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
     <artifactId>pacebox-sms-tencent</artifactId>
+    <name>pacebox-sms-tencent</name>
+    <description>pacebox-sms-tencent</description>
+    <url>https://gitee.com/pacebox/pacebox-sms-parent.git</url>
     <dependencies>
         <dependency>
             <groupId>com.tencentcloudapi</groupId>

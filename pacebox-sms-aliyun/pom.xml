@@ -5,8 +5,13 @@
     <parent>
         <artifactId>pacebox-sms-parent</artifactId>
         <groupId>tech.mhuang.pacebox</groupId>
-        <version>1.0.5-jdk21</version>
+        <version>1.0.6-jdk24</version>
     </parent>
+
+    <name>pacebox-sms-aliyun</name>
+    <description>pacebox-sms-aliyun</description>
+    <url>https://gitee.com/pacebox/pacebox-sms-parent.git</url>
+
     <modelVersion>4.0.0</modelVersion>
     <artifactId>pacebox-sms-aliyun</artifactId>
     <dependencies>

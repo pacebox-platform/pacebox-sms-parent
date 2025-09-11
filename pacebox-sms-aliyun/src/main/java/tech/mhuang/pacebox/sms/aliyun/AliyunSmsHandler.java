@@ -8,7 +8,8 @@ import com.aliyuncs.exceptions.ClientException;
 import com.aliyuncs.http.HttpClientConfig;
 import com.aliyuncs.http.MethodType;
 import com.aliyuncs.profile.DefaultProfile;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import tech.mhuang.pacebox.core.dict.BasicDict;
 import tech.mhuang.pacebox.core.exception.ExceptionUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
@@ -25,9 +26,9 @@ import tech.mhuang.pacebox.sms.domain.SmsSendResult;
  * @author mhuang
  * @since 1.0.0
  */
-@Slf4j
 public class AliyunSmsHandler implements BaseSmsHandler {
 
+    private static final Logger log = LoggerFactory.getLogger(AliyunSmsHandler.class);
     private IAcsClient acsClient;
 
     private final BaseJsonService jsonConverter = new JacksonJsonService();
@@ -44,7 +45,7 @@ public class AliyunSmsHandler implements BaseSmsHandler {
 
     @Override
     public SmsSendResult send(SmsSendRequest smsSendRequest) {
-        SmsSendResult smsResult = SmsSendResult.builder().extendParam(smsSendRequest.getExtendParam()).build();
+        SmsSendResult smsResult = SmsSendResult.builder().withExtendParam(smsSendRequest.getExtendParam()).build();
         CommonRequest request = getCommonRequest(AliyunSmsConsts.Action.SEND);
         try {
             request.putQueryParameter("PhoneNumbers", smsSendRequest.getMobile());
