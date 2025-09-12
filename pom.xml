@@ -7,7 +7,7 @@
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-sms-parent</artifactId>
     <packaging>pom</packaging>
-    <version>1.0.6-jdk24</version>
+    <version>1.0.7-jdk24</version>
     <modules>
         <module>pacebox-sms-aliyun</module>
         <module>pacebox-sms-jd</module>
@@ -25,13 +25,13 @@
         <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>utf-8</project.reporting.outputEncoding>
         <java.version>24</java.version>
-        <sms.base.version>1.0.13-jdk24</sms.base.version>
-        <sms.aliyun.version>4.7.5</sms.aliyun.version>
-        <sms.bd.version>0.10.373</sms.bd.version>
+        <sms.base.version>1.0.14-jdk24</sms.base.version>
+        <sms.aliyun.version>4.7.6</sms.aliyun.version>
+        <sms.bd.version>0.10.390</sms.bd.version>
         <sms.jd.version>1.3.3</sms.jd.version>
-        <sms.tencent.version>3.1.1259</sms.tencent.version>
+        <sms.tencent.version>3.1.1337</sms.tencent.version>
         <sms.yunpian.version>1.2.7</sms.yunpian.version>
-        <sms.qiniu.version>7.18.0</sms.qiniu.version>
+        <sms.qiniu.version>7.19.0</sms.qiniu.version>
     </properties>
 
     <dependencies>
